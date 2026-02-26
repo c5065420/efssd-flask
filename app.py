@@ -1,5 +1,5 @@
 # This code imports the Flask library and some functions from it.
-from flask import Flask, render_template
+from flask import Flask, render_template,request, redirect, url_for, flash
 
 # Create a Flask application instance
 app = Flask(__name__)
@@ -27,12 +27,33 @@ def index():
 @app.route('/about')
 def about():
     # Render HTML with the name in a H1 tag
-    return f"<h1>About Flask!</h1><p>It is easy to create new routes</p>"
+    #return f"<h1>About Flask!</h1><p>It is easy to create new routes</p>"
+    return render_template('about.html', title="About EFSSD")
 
 @app.route('/about/<myname>')
 def aboutName(myname):
     # Render HTML with the name in H1 tag
     return f"<h1>About {myname}!<h1/> <p>It is easy to create a new route, thanks to Jacky!<p/> <p> WHAT IS MY NAME? {myname}<p/>"
+
+@app.route('/contact', methods=['GET', 'POST'])
+def contact():
+    if request.method == 'POST':
+        # 1. Capture the data from the form
+        name = request.form.get('name')
+        email = request.form.get('email')
+        message = request.form.get('message')
+
+        # 2. Process the data (For now, we'll just print it to your terminal)
+        print(f"New Message from {name} ({email}): {message}")
+
+        # 3. Add a success message (optional, requires {% with messages... %} in base.html)
+        # flash("Thanks! Your message has been sent.")
+
+        # 4. Redirect back to the contact page or a 'thank you' page
+        return redirect(url_for('contact'))
+
+    # If it's a GET request, just show the page
+    return render_template('contact.html', title="Contact Us")
 
 # Run application
 #=========================================================
