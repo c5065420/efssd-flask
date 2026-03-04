@@ -1,8 +1,20 @@
 # This code imports the Flask library and some functions from it.
-from flask import Flask, render_template,request, redirect, url_for, flash
+from flask import Flask, render_template,request, redirect, flash, url_for
+
+#imports for the Flask-WTF
+from flask_wtf import CSRFProtect
+from flask_wtf.csrf import generate_csrf
 
 # Create a Flask application instance
 app = Flask(__name__)
+
+app.secret_key = 'your_secret_key'  # Required for CSRF protection
+csrf = CSRFProtect(app)  # This automatically protects all POST routes
+# Create the csrf_token global variable
+@app.context_processor
+def inject_csrf_token():
+    return dict(csrf_token=generate_csrf())
+
 
 # Global variable for site name: Used in templates to display the site name
 siteName = "SHU EFSSD Module"
@@ -23,6 +35,37 @@ def index():
     # Render HTML with the name in a H1 tag
    # return f"<h1>Hello, {studentName}!</h1>"
     return render_template('index.html', title="Welcome", username=studentName)
+
+#Login page
+@app.route('/login', methods=('GET','POST'))
+def login():
+
+    # If the request method is POST, process the login form
+    if request.method == 'POST':
+
+        # Get the username and password from the form
+        username = request.form['username']
+        password = request.form['password']
+
+        # Simple validation checks
+        error = None
+        if not username:
+            error = 'Username is required!'
+        elif not password:
+            error = 'Password is required!'
+        
+        # [TO-DO]: Add real authentication logic here
+
+        # Display appropriate flash messages
+        if error is None:
+            flash(category='success', message=f"Login successful! Welcome back {username}!")
+            return redirect(url_for('index'))
+        else:
+            flash(category='danger', message=f"Login failed: {error}")
+        
+    # If the request method is GET, render the login form
+    return render_template('login.html', title="Log In")
+
 
 @app.route('/about')
 def about():
@@ -54,6 +97,43 @@ def contact():
 
     # If it's a GET request, just show the page
     return render_template('contact.html', title="Contact Us")
+
+# Register Page
+@app.route('/register/', methods=('GET', 'POST'))
+def register():
+
+    # If the request method is POST, process the form submission
+    if request.method == 'POST':
+    #flash(category='success', message='The Form Was Posted Successfully!')
+    
+    # Get the username and password from the form
+        username = request.form['username']
+        password = request.form['password']
+        repassword = request.form['repassword']
+    
+    # Simple validation checks
+        error = None
+        if not username:
+            error = 'Username is required!'
+        elif not password or not repassword:
+            error = 'Password is required!'
+        elif password != repassword:
+            error = 'Passwords do not match!'
+
+
+    # Display appropriate flash messages
+        if error is None:
+        #username = request.form['username']
+            flash(category='success', message=f"The Form Was Posted Successfully! Well Done {username}")
+        else:
+            flash(category='danger', message=error)
+       
+     # [TO-DO]: Add real registration logic here (i.e., save to database)
+    
+    # If the request method is GET, just render the registration form
+    return render_template('register.html', title="Register")
+
+
 
 # Run application
 #=========================================================
