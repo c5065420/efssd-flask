@@ -276,6 +276,15 @@ def delete(id):
     flash(category='success', message='Film deleted successfully!')
     return redirect(url_for('films'))
 
+# Logout
+@app.route('/logout/')
+def logout():
+    # Clear the session and redirect to the index page with a flash message
+    session.clear()
+    flash(category='info', message='You have been logged out.')
+    return redirect(url_for('index'))
+
+
 
 # Run application
 #=========================================================
