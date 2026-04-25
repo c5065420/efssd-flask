@@ -91,6 +91,7 @@ def get_film_by_id(film_id):
     conn = get_db_connection()
     film = conn.execute('SELECT * FROM films WHERE id = ?', (film_id,)).fetchone()
     conn.close()
+    return film
 
 # Create a new film
 ###def create_film(film_data):

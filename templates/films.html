@@ -4,7 +4,7 @@
 {% block content %}
 
  <!--button to add film-->
-{% if session['user_id'] == films_user %}
+{% if session.get('user_id') == films_user %}
     <a href="{{ url_for('create') }}" class="btn btn-primary mb-3 float-end">+ Add</a>
 {% endif %}
 

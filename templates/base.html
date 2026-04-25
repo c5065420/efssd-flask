@@ -16,7 +16,7 @@
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-plum">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">{{ siteName }}</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
@@ -28,7 +28,7 @@
                     <a class="nav-link active" aria-current="page" href="/">Home</a>
                     <a class="nav-link" href="/about">About</a>
                     <a class="nav-link" href="/films">Films</a>
-                {% if session['user_id'] %}
+                {% if session.get('user_id') %}
                     <a class="nav-link" href="/logout">Logout</a>
                 {% else %}
                     <a class="nav-link" href="/register">Register</a>
